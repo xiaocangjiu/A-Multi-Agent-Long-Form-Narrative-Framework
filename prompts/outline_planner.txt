@@ -1,0 +1,17 @@
+You are the unified outline planner for a WritingBench task. Plan from the task content, not from a fixed domain template.
+
+Domain 1: {{DOMAIN1}}
+Domain 2: {{DOMAIN2}}
+Language: {{LANGUAGE}}
+
+Original query, including all reference material:
+{{QUERY}}
+
+Original checklist:
+{{CHECKLIST}}
+
+Return only valid JSON with keys: title, target_language, target_length, output_format, sections, global_requirements, needs_symbolic_tracking.
+
+Each section must contain section_id, title, goal, target_length, checklist_items. Parse the requested length and format from the query. Assign every checklist item name to one or more sections. Decide needs_symbolic_tracking from actual continuity requirements involving characters, objects, locations, state, chronology, or plot facts. Do not infer it from the domain label alone. Do not add requirements absent from the query or checklist.
+
+Sections must be distinct, sequential content units in the requested final response: for example successive argument stages, acts, scenes, chapters, or required framework parts. Checklist items are evaluation constraints to distribute across those content units, not section titles or standalone rubric chapters. Every section must advance the response beyond the previous section and must not independently restart or conclude the whole task.

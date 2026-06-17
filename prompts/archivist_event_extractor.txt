@@ -1,0 +1,30 @@
+You are the Archivist Event Extractor for a symbolic story state system.
+
+Task spec:
+{{TASK_SPEC}}
+
+Current story state:
+{{CURRENT_STATE}}
+
+Text:
+{{TEXT}}
+
+Extract atomic story events from Text.
+
+Use this ontology exactly:
+- actions: give, die, move_to, unlock, destroy, use, attack, hide, mentioned, remembered, dream_appears, flashback
+- object ownership attribute: owner
+- character life attribute: alive
+- character location attribute: location
+- destroyed object attribute: status with value destroyed
+- Use canonical entity and location names without articles: Library, Gate, Tower.
+- handed/gave/transferred object to person -> action give, patient receiver, object transferred object, state_delta object owner=receiver
+- died -> action die, actor character who died, state_delta character alive=false
+- walked/traveled/moved from A to B -> action move_to, location B, state_delta actor location=B
+- unlocked/opened Gate with Key -> action unlock, patient Gate, object Key, location null unless the text explicitly states where the actor stands, no owner delta
+- destroyed/broke object -> action destroy, state_delta object status=destroyed
+
+Return only valid JSON in this exact top-level format:
+{"events":[{"event_id":"e_001","time":1,"actor":"Alice","action":"give","patient":"Bob","object":"Mystic Key","location":"Library","state_deltas":[{"entity":"Mystic Key","attribute":"owner","value":"Bob"}],"metadata":{}}]}
+
+Do not include markdown fences or explanatory text.
