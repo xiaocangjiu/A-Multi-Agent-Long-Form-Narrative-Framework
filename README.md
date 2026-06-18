@@ -2,7 +2,6 @@
 
 This repository contains the core implementation of X-Co, a system-level framework for long-form narrative generation with task-aware multi-agent orchestration, event-centric state tracking, tri-layer memory, and draft--check--revise control.
 
-This core release is intended to make the main framework components inspectable and reusable. It does not include benchmark datasets, experiment logs, generated outputs, audit logs, test files, or WritingBench-specific evaluation scripts. Full benchmark scripts and experiment artifacts can be organized separately if needed; they are outside the scope of this minimal framework package.
 
 ## Core Workflow
 
@@ -131,16 +130,3 @@ result = pipeline.run_scene(
 print(result.final_text)
 ```
 
-## What Is Not Included
-
-This package intentionally excludes:
-
-- benchmark datasets and WritingBench wrappers;
-- evaluation scripts and benchmark runners;
-- generated outputs, final drafts, audit logs, and run logs;
-- smoke tests, unit tests, and pytest configuration;
-- cache directories such as `__pycache__`, `.pytest_cache`, and `.mypy_cache`;
-- temporary JSON/TXT/TSV/MD outputs;
-- private paths, API keys, tokens, and private endpoint addresses.
-
-This release provides the core framework implementation only. It is not a complete reproduction package for every experiment reported in the paper.
